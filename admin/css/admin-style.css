@@ -1,0 +1,230 @@
+/* =============================================
+   FOODSTORE ADMIN DASHBOARD STYLES
+   Unified Color Palette
+   ============================================= */
+
+:root {
+    --primary: #009d63;
+    --primary-light: rgba(0, 157, 99, 0.1);
+    --secondary: #2D3436;
+    --accent: #FF6B6B;
+    --success: #28a745;
+    --warning: #ffc107;
+    --danger: #FF6B6B;
+    --light-bg: #F5F6F8;
+    --text-muted: #888888;
+
+    /* Aliases for backwards compatibility */
+    --main-bg-color: var(--primary);
+    --main-text-color: var(--primary);
+    --second-text-color: var(--text-muted);
+    --second-bg-color: var(--primary-light);
+    --primary-color: var(--accent);
+    --secondary-color: var(--secondary);
+    --success-color: var(--success);
+    --warning-color: var(--warning);
+    --danger-color: var(--danger);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+    overflow-x: hidden;
+}
+
+/* Sidebar Wrapper */
+#wrapper {
+    overflow-x: hidden;
+    background: linear-gradient(to right, #e8f5f0, #f5f6f8);
+}
+
+#sidebar-wrapper {
+    min-height: 100vh;
+    margin-left: -15rem;
+    transition: margin 0.25s ease-out;
+    width: 15rem;
+    border-right: 1px solid #eee;
+}
+
+#sidebar-wrapper .sidebar-heading {
+    padding: 0.875rem 1.25rem;
+    font-size: 1.2rem;
+}
+
+#sidebar-wrapper .list-group {
+    width: 15rem;
+}
+
+#page-content-wrapper {
+    min-width: 100vw;
+    transition: all 0.3s ease-out;
+    overflow-y: auto;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+    margin-left: 0;
+}
+
+#menu-toggle {
+    cursor: pointer;
+}
+
+/* Custom Color Classes */
+.primary-text {
+    color: var(--primary) !important;
+}
+
+.second-text {
+    color: var(--text-muted);
+}
+
+.primary-bg {
+    background-color: var(--primary);
+}
+
+.secondary-bg {
+    background-color: var(--primary-light);
+}
+
+.rounded-full {
+    border-radius: 100%;
+}
+
+/* Sidebar Navigation */
+.list-group-item {
+    border: none;
+    padding: 18px 30px;
+    transition: all 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: var(--primary-light) !important;
+    color: var(--primary) !important;
+}
+
+.list-group-item.active {
+    background-color: transparent !important;
+    color: var(--primary) !important;
+    font-weight: bold;
+    border-left: 4px solid var(--primary);
+}
+
+.sidebar-heading {
+    color: var(--secondary);
+}
+
+/* Widget Cards */
+.widget-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 12px;
+}
+
+.widget-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Tables */
+.table thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border-bottom: 2px solid #eee;
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.table tbody td {
+    color: #444;
+    font-size: 0.9rem;
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+.table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Avatar */
+.avatar-initial {
+    width: 40px;
+    height: 40px;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Buttons */
+.btn-outline-success {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.btn-outline-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+.btn-outline-danger:hover {
+    background-color: var(--danger);
+    border-color: var(--danger);
+    color: white;
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: 0;
+    }
+
+    #page-content-wrapper {
+        min-width: 0;
+        width: 100%;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -15rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .widget-card {
+        margin-bottom: 1rem;
+    }
+
+    .fs-2 {
+        font-size: 1.5rem !important;
+    }
+}
